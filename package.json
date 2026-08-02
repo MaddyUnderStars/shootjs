@@ -1,0 +1,49 @@
+{
+	"name": "shootjs",
+	"version": "1.0.0",
+	"description": "Typescript library for interacting with Shoot.pub",
+	"keywords": [
+		"api",
+		"bot",
+		"client",
+		"node",
+		"shootpub"
+	],
+	"license": "AGPL-3.0-only",
+	"author": "MaddyUnderStars",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/maddyunderstars/shoot-js"
+	},
+	"files": [
+		"dist",
+		"LICENSE",
+		"README.md",
+		"package.json",
+		"package-lock.json"
+	],
+	"type": "module",
+	"exports": {
+		"./*": "./dist/*.js"
+	},
+	"scripts": {
+		"build": "tsc",
+		"fmt": "oxfmt",
+		"lint": "oxlint",
+		"prepare": "husky || true",
+		"prepublishOnly": "npm run build"
+	},
+	"devDependencies": {
+		"@types/node": "^26.1.1",
+		"husky": "^9.1.7",
+		"lint-staged": "^17.0.8",
+		"oxfmt": "^0.61.0",
+		"oxlint": "^1.73.0",
+		"oxlint-tsgolint": "^7.0.2001",
+		"typescript": "^7.0.2"
+	},
+	"lint-staged": {
+		"*.{ts,js,md,tsx,jsx,css}": "oxlint --no-error-on-unmatched-pattern",
+		"*": "oxfmt --no-error-on-unmatched-pattern"
+	}
+}
