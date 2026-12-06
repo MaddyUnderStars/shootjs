@@ -75,7 +75,7 @@ export const resolveNodeInfo = async (url: URL, signal?: AbortSignal): Promise<N
 	return await fetch(link, { signal }).then((x) => x.json());
 };
 
-const resolveHostmeta = async (url: URL, signal?: AbortSignal) => {
+export const resolveHostmeta = async (url: URL, signal?: AbortSignal) => {
 	const endpoint = new URL("/.well-known/host-meta", url);
 
 	const res = await fetch(endpoint, { signal });
