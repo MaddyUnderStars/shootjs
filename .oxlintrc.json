@@ -9,7 +9,9 @@
 	"rules": {
 		"typescript/no-unsafe-type-assertion": "off", // annoying
 		"typescript/restrict-template-expressions": "off", // annoying
-		"oxc/no-this-in-exported-function": "off" // not using a bundler
+		"oxc/no-this-in-exported-function": "off", // not using a bundler
+		"typescript/no-unsafe-enum-comparison": "off", // annoying
+		"typescript/consistent-type-imports": "warn"
 	},
 	"overrides": [
 		{

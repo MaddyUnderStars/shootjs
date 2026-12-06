@@ -28,19 +28,31 @@
 	},
 	"scripts": {
 		"build": "tsc",
+		"openapi": "npx openapi-typescript https://raw.githubusercontent.com/MaddyUnderStars/shoot/refs/heads/main/assets/client.json -o ./src/generated/v1.ts --enum --dedupe-enums",
 		"fmt": "oxfmt",
 		"lint": "oxlint",
 		"prepare": "husky || true",
-		"prepublishOnly": "npm run build"
+		"prepublishOnly": "npm run build",
+		"test": "vitest"
+	},
+	"dependencies": {
+		"eventemitter3": "^5.0.4",
+		"openapi-fetch": "^0.17.0"
 	},
 	"devDependencies": {
+		"@shootpub/activitypub-types": "^3.2.1",
 		"@types/node": "^26.1.1",
+		"@xmldom/xmldom": "^0.9.12",
 		"husky": "^9.1.7",
 		"lint-staged": "^17.0.8",
 		"oxfmt": "^0.61.0",
 		"oxlint": "^1.73.0",
 		"oxlint-tsgolint": "^7.0.2001",
-		"typescript": "^7.0.2"
+		"typescript": "^7.0.2",
+		"vitest": "^5.1.2"
+	},
+	"peerDependencies": {
+		"@xmldom/xmldom": "^0.9.12"
 	},
 	"lint-staged": {
 		"*.{ts,js,md,tsx,jsx,css}": "oxlint --no-error-on-unmatched-pattern",
