@@ -24,7 +24,7 @@ export type MESSAGE_CREATE = {
 export type MESSAGE_UPDATE = {
 	t: "MESSAGE_UPDATE";
 	d: {
-		message: Partial<ApiPublicMessage> & Pick<ApiPublicMessage, "id">;
+		message: Partial<ApiPublicMessage> & Pick<ApiPublicMessage, "id" | "channel_id">;
 	};
 };
 
@@ -76,7 +76,7 @@ export type GUILD_CREATE = {
 export type GUILD_UPDATE = {
 	t: "GUILD_UPDATE";
 	d: {
-		guild: Partial<ApiPublicGuild>;
+		guild: ApiPublicGuild;
 	};
 };
 

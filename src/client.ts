@@ -14,12 +14,34 @@ import { UserManager } from "./managers/users.js";
 import createFetchClient from "openapi-fetch";
 import type { paths } from "./generated/v1.js";
 import { readyHandlers } from "./handlers/ready.js";
+import { guildHandlers } from "./handlers/guilds.js";
+import type { Relationship } from "./entity/relationship.js";
+import type { Message } from "./entity/message.js";
+import { messageHandlers } from "./handlers/messages.js";
+import type { Role } from "./entity/role.js";
 
 type EventTypes = {
 	READY: null;
+
 	CHANNEL_CREATE: [GuildChannel | DmChannel];
 	CHANNEL_DELETE: [GuildChannel | DmChannel, Guild | undefined];
 	CHANNEL_UPDATE: [GuildChannel | DmChannel];
+
+	GUILD_CREATE: [Guild];
+	GUILD_UPDATE: [Guild];
+	GUILD_DELETE: [Guild];
+
+	RELATIONSHIP_CREATE: [Relationship];
+	RELATIONSHIP_UPDATE: [Relationship];
+	RELATIONSHIP_DELETE: [Relationship];
+
+	MESSAGE_CREATE: [Message];
+	MESSAGE_UPDATE: [Message];
+	MESSAGE_DELETE: [Message];
+
+	ROLE_CREATE: [Role];
+	ROLE_UPDATE: [Role];
+	ROLE_DELETE: [Role];
 };
 
 export class Client extends EventEmitter<EventTypes> {
@@ -106,6 +128,8 @@ export class Client extends EventEmitter<EventTypes> {
 
 		readyHandlers(this);
 		channelHandlers(this);
+		guildHandlers(this);
+		messageHandlers(this);
 	}
 
 	public login = () => {

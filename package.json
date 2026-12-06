@@ -24,7 +24,13 @@
 	],
 	"type": "module",
 	"exports": {
-		"./*": "./dist/*.js"
+		"./instance": "./dist/instance.js",
+		"./client": "./dist/client.js",
+		"./gateway": "./dist/gateway.js",
+		"./errors/*": "./dist/errors/*.js",
+		"./entity/*": "./dist/entity/*.js",
+		"./common/*": "./dist/common/*.js",
+		"./managers/*": "./dist/managers/*.js"
 	},
 	"scripts": {
 		"build": "tsc",

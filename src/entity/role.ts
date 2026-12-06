@@ -16,6 +16,8 @@ export class Role extends BaseClass implements Omit<ApiPublicRole, "guild"> {
 		return this.client.guilds.resolve(this.guild_id);
 	}
 
+	// role member manager?
+
 	constructor(opts: ApiPublicRole, client: Client) {
 		super(client);
 

@@ -1,5 +1,5 @@
 import type { Client } from "../client.js";
 
 export class BaseClass {
-	constructor(protected client: Client) {}
+	constructor(protected readonly client: Client) {}
 }

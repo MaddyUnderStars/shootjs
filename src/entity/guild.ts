@@ -12,6 +12,8 @@ export class Guild extends Actor implements Omit<ApiPublicGuild, "channels" | "r
 
 	summary?: string;
 
+	// member manager?
+
 	constructor(opts: ApiPublicGuild, client: Client) {
 		super(opts, client);
 
