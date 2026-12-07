@@ -1,5 +1,5 @@
 {
-	"name": "shootjs",
+	"name": "@shootpub/shootjs",
 	"version": "1.0.0",
 	"description": "Typescript library for interacting with Shoot.pub",
 	"keywords": [
@@ -38,8 +38,7 @@
 		"fmt": "oxfmt",
 		"lint": "oxlint",
 		"prepare": "husky || true",
-		"prepublishOnly": "npm run build",
-		"test": "vitest"
+		"prepublishOnly": "npm run build"
 	},
 	"dependencies": {
 		"eventemitter3": "^5.0.4",
