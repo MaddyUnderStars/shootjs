@@ -24,13 +24,13 @@
 	],
 	"type": "module",
 	"exports": {
-		"./instance": "./dist/instance.js",
-		"./client": "./dist/client.js",
-		"./gateway": "./dist/gateway.js",
-		"./errors/*": "./dist/errors/*.js",
-		"./entity/*": "./dist/entity/*.js",
-		"./common/*": "./dist/common/*.js",
-		"./managers/*": "./dist/managers/*.js"
+		"./instance": "./dist/src/instance.js",
+		"./client": "./dist/src/client.js",
+		"./gateway": "./dist/src/gateway.js",
+		"./errors/*": "./dist/src/errors/*.js",
+		"./entity/*": "./dist/src/entity/*.js",
+		"./common/*": "./dist/src/common/*.js",
+		"./managers/*": "./dist/src/managers/*.js"
 	},
 	"scripts": {
 		"build": "tsc",
