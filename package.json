@@ -38,7 +38,8 @@
 		"fmt": "oxfmt",
 		"lint": "oxlint",
 		"prepare": "husky || true",
-		"prepublishOnly": "npm run build"
+		"prepublishOnly": "npm run build",
+		"postinstall": "tsc"
 	},
 	"dependencies": {
 		"eventemitter3": "^5.0.4",
