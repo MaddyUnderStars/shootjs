@@ -1,6 +1,5 @@
 import type { ClientPathsWithMethod } from "openapi-fetch";
 import type { Client } from "../client.js";
-import type { ActorMention } from "../entity/actor.js";
 import type { BaseClass } from "../entity/baseClass.js";
 
 export abstract class EntityManager<T extends BaseClass> extends Map<string, T> {
@@ -21,7 +20,7 @@ export abstract class EntityManager<T extends BaseClass> extends Map<string, T> 
 		path: ClientPathsWithMethod<typeof this.client.http, "get">,
 		type: new (data: D, client: Client) => T,
 		key: keyof T,
-		id: ActorMention,
+		id: string,
 		query: any,
 	): Promise<T> => {
 		const existing = this.get(id);
